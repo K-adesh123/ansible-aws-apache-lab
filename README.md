@@ -2,6 +2,28 @@
 
 Hands-on DevOps portfolio by Blinky. This lab explored configuration management on Ubuntu EC2 using Ansible inventory, YAML playbooks, Jinja2 templates, variables, handlers and reusable roles. It also tested configuration drift and remediation.
 
+## Run the project
+
+The main entry point is `site.yml`, which calls the reusable Apache role. The earlier standalone labs remain available for learning.
+
+Prerequisites: Ansible on the control machine, an Ubuntu EC2 target reachable over SSH, an authorized SSH key loaded into an SSH agent or supplied locally, and sudo access on the target.
+
+```bash
+git clone https://github.com/K-adesh123/ansible-aws-apache-lab.git
+cd ansible-aws-apache-lab
+cp inventory.example.ini inventory.ini
+# Edit inventory.ini with your own reachable target address.
+ansible webservers -i inventory.ini -m ping
+ansible-playbook -i inventory.ini site.yml --syntax-check
+ansible-playbook -i inventory.ini site.yml --check --diff
+ansible-playbook -i inventory.ini site.yml
+ansible-playbook -i inventory.ini site.yml
+```
+
+The second actual deployment should report zero changes once the desired state is reached. Check mode is a preview, not proof of a successful deployment. Verify Apache configuration with `apache2ctl configtest` on the target and check the HTTP response from an authorized client.
+
+The role installs and enables Apache, deploys the templated webpage and configuration, enables the late-loading `zz-fashsyst` configuration, removes obsolete configuration, and validates and reloads Apache when notified. The example inventory uses a documentation-only IP address. Keep the real inventory and credentials local.
+
 ## Evidence
 
 ### 1. Apache installation
@@ -74,4 +96,4 @@ Hands-on DevOps portfolio by Blinky. This lab explored configuration management 
 
 ## Scope
 
-These are original lab photographs, cropped for readability and to omit the browser address. This repository currently documents evidence; the original playbooks and inventories remain in the local class5-ansible-project and have not been uploaded. The HTTP staging demo is not a production HTTPS deployment. Never commit PEM keys, credentials or live inventory addresses.
+These are original lab photographs, cropped for readability and to omit the browser address. This repository includes the original playbooks, reusable role, templates, example inventory and execution evidence. The real inventory remains local. The HTTP staging demo is not a production HTTPS deployment. Never commit PEM keys, credentials or live inventory addresses.
