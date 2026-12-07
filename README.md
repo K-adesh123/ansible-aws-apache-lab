@@ -40,6 +40,26 @@ Hands-on DevOps portfolio by Blinky. This lab explored configuration management 
 
 ![Final idempotency check](screenshots/09-final-idempotency.webp)
 
+### 10. Successful validation and reload handler execution
+
+![Successful validation and reload handler execution](screenshots/10-handler-validation-success.webp)
+
+### 11. Handler idempotency: unchanged rerun does not reload
+
+![Handler idempotency: unchanged rerun does not reload](screenshots/11-handler-idempotency.webp)
+
+### 12. HTTP 200 verification; full server header prompted further investigation
+
+![HTTP 200 verification; full server header prompted further investigation](screenshots/12-http-verification.webp)
+
+### 13. Reusable role: seven successful tasks and zero changes
+
+![Reusable role: seven successful tasks and zero changes](screenshots/13-role-idempotency.webp)
+
+### 14. Troubleshooting conflicting Apache ServerTokens directives
+
+![Troubleshooting conflicting Apache ServerTokens directives](screenshots/14-apache-config-conflict.webp)
+
 ## Scope
 
 These are original lab photographs, cropped for readability and to omit the browser address. This repository currently documents evidence; the original playbooks and inventories remain in the local class5-ansible-project and have not been uploaded. The HTTP staging demo is not a production HTTPS deployment. Never commit PEM keys, credentials or live inventory addresses.
