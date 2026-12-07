@@ -1,0 +1,26 @@
+---
+- name: Install Apache on web servers
+  hosts: webservers
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Install Apache on Debian family
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+        update_cache: true
+      when: ansible_facts['os_family'] == "Debian"
+
+    - name: Install Apache on Red Hat family
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+      when: ansible_facts['os_family'] == "RedHat"
+
+    - name: Start and enable Apache
+      ansible.builtin.service:
+        name: "{{ 'apache2' if ansible_facts['os_family'] == 'Debian' else 'httpd' }}"
+        state: started
+        enabled: true
+      when: ansible_facts['os_family'] in ['Debian', 'RedHat']

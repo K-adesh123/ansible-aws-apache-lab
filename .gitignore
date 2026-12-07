@@ -1,0 +1,11 @@
+*.pem
+*.key
+.env
+.env.*
+inventory.ini
+*.retry
+*.vault
+vault_password*
+credentials/
+*:Zone.Identifier
+README.local.md

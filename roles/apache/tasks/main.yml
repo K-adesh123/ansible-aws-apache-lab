@@ -1,0 +1,52 @@
+---
+- name: Install Apache
+  ansible.builtin.apt:
+    name: "{{ apache_package }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Ensure Apache is running and enabled
+  ansible.builtin.service:
+    name: "{{ apache_service }}"
+    state: started
+    enabled: true
+
+- name: Ensure website directory exists
+  ansible.builtin.file:
+    path: "{{ apache_document_root }}"
+    state: directory
+    mode: '0755'
+
+- name: Deploy FASHSYST webpage
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ apache_document_root }}/index.html"
+    mode: '0644'
+    backup: true
+
+- name: Deploy Apache configuration
+  ansible.builtin.template:
+    src: apache.conf.j2
+    dest: /etc/apache2/conf-available/zz-fashsyst.conf
+    mode: '0644'
+    backup: true
+  notify: Validate and reload Apache
+
+- name: Enable new FASHSYST configuration
+  ansible.builtin.command:
+    cmd: a2enconf zz-fashsyst
+    creates: /etc/apache2/conf-enabled/zz-fashsyst.conf
+  notify: Validate and reload Apache
+
+- name: Remove obsolete enabled configuration
+  ansible.builtin.file:
+    path: /etc/apache2/conf-enabled/fashsyst.conf
+    state: absent
+  notify: Validate and reload Apache
+
+- name: Remove obsolete configuration file
+  ansible.builtin.file:
+    path: /etc/apache2/conf-available/fashsyst.conf
+    state: absent
+  notify: Validate and reload Apache

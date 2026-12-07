@@ -1,0 +1,37 @@
+
+---
+- name: Manage Apache configuration with handlers
+  hosts: webservers
+  become: true
+
+  vars:
+    deployment_environment: staging
+
+  tasks:
+    - name: Deploy Apache configuration
+      ansible.builtin.template:
+        src: templates/apache.conf.j2
+        dest: /etc/apache2/conf-available/fashsyst.conf
+        mode: '0644'
+        backup: true
+      notify: Validate and reload Apache
+
+    - name: Enable FASHSYST Apache configuration
+      ansible.builtin.command:
+        cmd: a2enconf fashsyst
+        creates: /etc/apache2/conf-enabled/fashsyst.conf
+      notify: Validate and reload Apache
+
+  handlers:
+    - name: Validate Apache configuration
+      ansible.builtin.command:
+        cmd: apache2ctl configtest
+      changed_when: false
+      check_mode: false
+      listen: Validate and reload Apache
+
+    - name: Reload Apache
+      ansible.builtin.service:
+        name: apache2
+        state: reloaded
+      listen: Validate and reload Apache

@@ -1,0 +1,16 @@
+---
+- name: Deploy FASHSYST website using Jinja2
+  hosts: webservers
+  become: true
+
+  vars:
+    company_name: FASHSYST
+    deployment_environment: staging
+
+  tasks:
+    - name: Deploy customized Apache webpage
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        mode: '0644'
+        backup: true

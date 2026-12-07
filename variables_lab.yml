@@ -1,0 +1,21 @@
+---
+- name: Practice multiple Ansible variables
+  hosts: webservers
+  become: true
+
+  vars:
+    project_dir: /opt/fashsyst
+    staging_dir: /opt/fashsyst-staging
+
+  tasks:
+    - name: Ensure production directory exists
+      ansible.builtin.file:
+        path: "{{ project_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Ensure staging directory exists
+      ansible.builtin.file:
+        path: "{{ staging_dir }}"
+        state: directory
+        mode: '0755'

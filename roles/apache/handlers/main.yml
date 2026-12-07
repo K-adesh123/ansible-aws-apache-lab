@@ -1,0 +1,12 @@
+---
+- name: Validate Apache configuration
+  ansible.builtin.command:
+    cmd: apache2ctl configtest
+  changed_when: false
+  listen: Validate and reload Apache
+
+- name: Reload Apache
+  ansible.builtin.service:
+    name: "{{ apache_service }}"
+    state: reloaded
+  listen: Validate and reload Apache
