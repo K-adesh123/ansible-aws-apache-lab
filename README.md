@@ -60,6 +60,18 @@ Hands-on DevOps portfolio by Blinky. This lab explored configuration management 
 
 ![Troubleshooting conflicting Apache ServerTokens directives](screenshots/14-apache-config-conflict.webp)
 
+### 15. Obsolete Apache configuration cleanup — diff preview with validation skipped
+
+![Obsolete Apache configuration cleanup — diff preview with validation skipped](screenshots/15-obsolete-configuration-cleanup.webp)
+
+### 16. Apache configuration include order investigation
+
+![Apache configuration include order investigation](screenshots/16-apache-include-order.webp)
+
+### 17. Reusable role variables and Jinja2 template references
+
+![Reusable role variables and Jinja2 template references](screenshots/17-role-variables-and-templates.webp)
+
 ## Scope
 
 These are original lab photographs, cropped for readability and to omit the browser address. This repository currently documents evidence; the original playbooks and inventories remain in the local class5-ansible-project and have not been uploaded. The HTTP staging demo is not a production HTTPS deployment. Never commit PEM keys, credentials or live inventory addresses.
